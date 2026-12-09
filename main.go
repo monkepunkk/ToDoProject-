@@ -13,6 +13,11 @@ func main() {
 		Description: "Купить продукты",
 		Status:      false,
 	}
+	task2 := models.Task{
+		Title:       "учеба",
+		Description: "учить все",
+		Status:      false,
+	}
 
 	success, description := storage.AddTask(task) // вызов функции Add
 	if success == true {
@@ -23,6 +28,8 @@ func main() {
 
 	}
 
+	storage.AddTask(task2)
+	storage.DoneTask("учеба")
 	/*success2, description2 := storage.AddTask(task)
 	if success2 == true {
 		fmt.Println("задача добавлена")
@@ -32,7 +39,7 @@ func main() {
 
 	}*/
 
-	success, description = storage.DeleteTask("Покупки") // вызов функции Delete
+	/*success, description = storage.DeleteTask("Покупки") // вызов функции Delete
 
 	if success {
 		fmt.Println("Задача удалена")
@@ -46,6 +53,26 @@ func main() {
 		fmt.Println("Задача удалена")
 	} else {
 		fmt.Println(description)
+	} */
+	success, description = storage.DoneTask("Покупки") // второй вызов Delete
+
+	if success {
+		fmt.Println("Задача выполнена")
+	} else {
+		fmt.Println(description)
 	}
+
+	storage.ListTasks()
+
+	storage.AddEvent("проверка", true, "")
+	storage.AddEvent("проверка 2", false, "ошибка 1")
+	storage.AddEvent("проверка 3", true, "")
+	storage.AddEvent("проверка 10", true, "")
+	storage.AddEvent("проверка 3", true, "")
+	fmt.Println(storage.Events)
+
+	storage.DeleteEvent(1)
+	storage.DeleteEvent(2)
+	fmt.Println(storage.Events)
 
 }

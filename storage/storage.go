@@ -7,7 +7,7 @@ import (
 
 var Tasks = make(map[string]models.Task) // содержит все задачи
 var Events = make([]models.Event, 0)     // содержит все ивенты
-// для генерации след id чтобы при удалении номер не занимался
+var NextEventID = 1                      // для генерации след id чтобы при удалении номер не занимался
 
 func AddTask(task models.Task) (bool, string) { // добавление задачи
 	success := false
@@ -64,7 +64,8 @@ func AddEvent(input string, status bool, errorDescription string) {
 	var event models.Event
 	Events = append(Events, event)
 	last := len(Events) - 1
-	Events[last].ID = len(Events)
+	Events[last].ID = NextEventID // генерация айди
+	NextEventID++
 	Events[last].Input = input
 	Events[last].Success = status
 	Events[last].ErrorDescription = errorDescription
@@ -85,4 +86,9 @@ func DeleteEvent(id int) (bool, string) {
 		description = "нет такого id"
 	}
 	return success, description
+}
+func ListEvents() {
+	for _, event := range Events {
+		fmt.Println(event.ID, "|", event.Input, "| ", event.Success, event.ErrorDescription)
+	}
 }

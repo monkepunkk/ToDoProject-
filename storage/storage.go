@@ -58,6 +58,7 @@ func ListTasks() { // вывод списка дел
 	for title, task := range Tasks {
 		fmt.Println(title, "|", task.Description, "| ", task.Status)
 	}
+
 }
 func AddEvent(input string, status bool, errorDescription string) {
 

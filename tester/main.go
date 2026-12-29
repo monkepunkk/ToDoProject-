@@ -1,7 +1,6 @@
 package main
 
 import (
-	"doproject/models"
 	"doproject/storage"
 	"fmt"
 )
@@ -9,16 +8,11 @@ import (
 func main() {
 	fmt.Println("начало программы") // вывожу начало и конец программы чтобы ориентироваться в консоли
 
-	task := models.Task{
+	task := Task{
 		Title:       "Покупки",
 		Description: "Купить продукты",
 		Status:      false,
 	}
-	//task2 := models.Task{
-	//	Title:       "учеба",
-	//	Description: "учить все",
-	//	Status:      false,
-	//}
 
 	success, description := storage.AddTask(task) // вызов функции Add
 	if success == true {
@@ -28,6 +22,19 @@ func main() {
 		fmt.Println(description)
 
 	}
+	storage.AddEvent("проверка 1", true, "")
+	fmt.Println(storage.Events[0].CreatedAt)
+	//fmt.Println(task.CreatedAt)
+	//fmt.Println(storage.Tasks["Покупки"].CreatedAt)
+	//storage.DoneTask("Покупки")
+	//fmt.Println(storage.Tasks["Покупки"])
+	//fmt.Println(storage.Tasks["Покупки"].CompletedAt)
+	fmt.Println("конец программы")
+	//task2 := Task{
+	//	Title:       "учеба",
+	//	Description: "учить все",
+	//	Status:      false,
+	//}
 
 	/*success, description = storage.DeleteTask("Покупки") // вызов функции Delete
 	if success {
@@ -36,7 +43,7 @@ func main() {
 		fmt.Println(description)
 	}*/
 
-	storage.ListTasks()
+	/*storage.ListTasks()
 
 	storage.AddEvent("проверка 1", true, "")
 	storage.AddEvent("проверка 2", false, "ошибка 1")
@@ -44,14 +51,12 @@ func main() {
 	storage.AddEvent("проверка 4", true, "")
 	storage.AddEvent("проверка 5", true, "")
 
-	fmt.Println(storage.Events)
+	pp.Println(storage.Events)
 
 	storage.DeleteEvent(2)
 	storage.DeleteEvent(3)
 
 	fmt.Println(storage.Events)
 
-	storage.ListEvents()
-
-	fmt.Println("конец программы")
+	storage.ListEvents()*/
 }
